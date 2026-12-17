@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IncidentInsight</title>
+<style>
+:root {color-scheme:light; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#392e43; background:#fbf7f8}
+*{box-sizing:border-box} body{margin:0} a{color:#8e4164} a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9a5175;outline-offset:3px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1120px;margin:auto;padding:1.2rem 1.5rem}.brand{font-weight:750;letter-spacing:-.03em;color:#49354b;text-decoration:none}.brand span{color:#c67d9c}.nav{display:flex;gap:1.5rem;font-size:.9rem}.nav a{text-decoration:none;color:#65566a}.nav a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 20%,#f6dce5,transparent 45%),linear-gradient(120deg,#f9eef1,#fdf9f8 65%);border-block:1px solid #f1e2e7}.hero-inner{max-width:1120px;margin:auto;padding:5.2rem 1.5rem 5.5rem;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:750;color:#a35c78}.hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.04em;font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.05;margin:.8rem 0;color:#433348}.hero p{max-width:34rem;line-height:1.7;color:#6b5b69}.hero a.button{display:inline-block;margin-top:1rem;text-decoration:none}
+.petal{position:absolute;background:#eab3c8;border-radius:90% 15% 90% 15%;opacity:.48;animation:drift 9s ease-in-out infinite alternate}.p1{width:28px;height:19px;right:15%;top:24%}.p2{width:19px;height:13px;right:30%;top:55%;animation-delay:-4s}.p3{width:36px;height:25px;right:8%;top:70%;animation-delay:-2s}@keyframes drift{to{transform:translate(-25px,25px) rotate(45deg)}}@media(prefers-reduced-motion:reduce){.petal{animation:none}}
+main{max-width:1120px;margin:0 auto;padding:4rem 1.5rem 5rem}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}.section-heading h2{font:500 2rem Georgia,serif;margin:.4rem 0}.section-heading p{margin:0;color:#796b78;font-size:.9rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start}.card{background:#fff;border:1px solid #efe4e8;border-radius:18px;padding:1.8rem;box-shadow:0 12px 35px #6144570b}.card h3{margin:0 0 .4rem;font-size:1.15rem}.subtle{font-size:.9rem;line-height:1.6;color:#796b78;margin:.4rem 0 1.4rem}label{display:block;font-size:.88rem;font-weight:650;margin-top:1.2rem}textarea,input[type=file]{font:inherit;margin-top:.5rem;width:100%;border:1px solid #e1d3d9;border-radius:9px;padding:.75rem;color:#493d4b;background:#fffcfd}textarea{min-height:110px;resize:vertical}input[type=file]{font-size:.85rem}input[type=file]::file-selector-button{border:0;border-radius:6px;padding:.55rem .7rem;margin-right:.7rem;background:#f8e9ee;color:#7e4260;cursor:pointer}.button{border:0;border-radius:9px;padding:.8rem 1.15rem;background:#ad6684;color:white;font:inherit;font-weight:650;cursor:pointer}.button:hover{background:#95516e}.form-button{margin-top:1.4rem}#message{min-height:1.5em;color:#8e4164;font-size:.9rem}#reports{list-style:none;padding:0;margin:0}#reports li{padding:1rem 0;border-bottom:1px solid #f2e9ec;overflow-wrap:anywhere;line-height:1.5}#reports li:last-child{border-bottom:0}#reports a{font-weight:650}.empty{font-size:.9rem;color:#796b78}.footer{border-top:1px solid #efe4e8;color:#8a7984;font-size:.8rem;padding:1.5rem;text-align:center}@media(max-width:700px){.layout{grid-template-columns:1fr}.hero-inner{padding:4rem 1.5rem}.nav{gap:.8rem}.section-heading{display:block}.section-heading p{margin-top:.7rem}}
+</style>
+</head>
+<body>
+<header><div class="topbar"><a class="brand" href="#home">✿ <span>Incident</span>Insight</a><nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#workspace">Reports</a></nav></div></header>
+<section class="hero" id="home"><span class="petal p1" aria-hidden="true"></span><span class="petal p2" aria-hidden="true"></span><span class="petal p3" aria-hidden="true"></span><div class="hero-inner"><span class="eyebrow">A calm space for clarity</span><h1>Every detail<br>tells a story.</h1><p>Upload and review fictional incident reports in one simple workspace.</p><a class="button" href="#workspace">Open reports <span aria-hidden="true">↗</span></a></div></section>
+<main id="workspace"><div class="section-heading"><div><span class="eyebrow">Your workspace</span><h2>Incident reports</h2></div><p>Keep your fictional reports together.</p></div><div class="layout"><section class="card" aria-labelledby="upload-title"><h3 id="upload-title">Upload a report</h3><p class="subtle">Add a description and choose a file to get started.</p><form id="upload-form"><label for="description">Description</label><textarea id="description" name="description" placeholder="Briefly describe the incident" required></textarea><label for="file">Report file</label><input id="file" name="file" type="file" required><button class="button form-button" type="submit">Upload report</button></form><p id="message" role="status" aria-live="polite"></p></section><section class="card" aria-labelledby="reports-title"><h3 id="reports-title">Uploaded reports</h3><p class="subtle">Select a filename to download its report.</p><p id="empty" class="empty" hidden>No reports yet. Upload one to get started.</p><ul id="reports"></ul></section></div></main><footer class="footer">✿ &nbsp; IncidentInsight · Fictional incident reports</footer>
+<script>
+const API_URL = "";
+const message = document.getElementById("message");
+const list = document.getElementById("reports");
+const empty = document.getElementById("empty");
+async function loadReports() {
+  const response = await fetch(`${API_URL}/reports`);
+  if (!response.ok) throw new Error("Could not load reports.");
+  const reports = await response.json();
+  list.replaceChildren();
+  empty.hidden = reports.length !== 0;
+  for (const report of reports) {
+    const item = document.createElement("li");
+    const description = document.createElement("span");
+    const link = document.createElement("a");
+    description.textContent = `${report.description} — `;
+    link.textContent = report.filename;
+    link.href = `${API_URL}/reports/${encodeURIComponent(report.id)}/download`;
+    item.append(description, link);
+    list.append(item);
+  }
+}
+document.getElementById("upload-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const file = form.elements.file.files[0];
+  const maxFileSize = 5 * 1024 * 1024;
+
+  if (file && file.size > maxFileSize) {
+    message.textContent = "File is too large. Maximum size: 5 MB.";
+    return;
+  }
+  message.textContent = "Uploading...";
+  try {
+    const response = await fetch(`${API_URL}/reports`, {method: "POST", body: new FormData(form)});
+    if (response.status === 413) {
+      throw new Error("File is too large. Maximum size: 5 MB.");
+    }
+    if (!response.ok) throw new Error("Upload failed.");
+
+    form.reset();
+    message.textContent = "Report uploaded.";
+    try { await loadReports(); } catch { message.textContent = "Report uploaded, but the list could not be refreshed."; }
+  } catch (error) { message.textContent = error.message; }
+});
+loadReports().catch(() => { message.textContent = "Could not connect to the API. Is it running?"; });
+</script>
+</body>
+</html>
